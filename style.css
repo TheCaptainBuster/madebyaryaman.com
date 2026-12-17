@@ -1,0 +1,723 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--paper:#f4efe3;--ink:#211f1b;--red:#ef392a;--blue:#233df0;--acid:var(--red);--line:2px solid var(--ink);--display:"Barlow Condensed",Impact,"Arial Narrow",sans-serif;--heading-tracking:-.025em}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 1rem/1.45 "Space Grotesk",Arial,sans-serif}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:5px}
+.eyebrow{font:700 .73rem/1.4 "Courier New",monospace;letter-spacing:.09em}
+.site-header,.site-footer{min-height:70px;padding:12px clamp(16px,4vw,58px);display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:var(--line)}
+.wordmark{font-weight:900;font-size:1.35rem;letter-spacing:-.075em;white-space:nowrap}
+.header-note,.site-footer p,.site-footer>a:last-child{font:700 .7rem "Courier New",monospace;letter-spacing:.07em}
+.site-header nav{display:flex;gap:clamp(12px,2.5vw,36px);font-size:.88rem;font-weight:700}
+.hero{min-height:min(760px,calc(100svh - 70px));position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 20px 110px;overflow:hidden;border-bottom:var(--line);background-image:radial-gradient(#79766955 .8px,transparent .8px);background-size:17px 17px}
+.hero .eyebrow{margin-bottom:42px}
+.hero h1,.section-heading h2,.about-section h2,.how-section h2,.contact-section h2{font:900 clamp(4.5rem,13.8vw,13rem)/.76 var(--display);letter-spacing:var(--heading-tracking);text-transform:uppercase}
+.hero h1{font-size:clamp(6rem,18vw,16rem);line-height:.72}
+.hero h1 em,.about-section h2 em,.how-section h2 em,.contact-section h2 em{font-style:normal;color:var(--red)}
+.hero-tagline{margin-top:42px;font:700 clamp(.75rem,1.5vw,1rem)/1.4 "Courier New",monospace;letter-spacing:.08em}
+.text-link{margin-top:30px;padding-bottom:6px;border-bottom:var(--line);font:700 .75rem "Courier New",monospace;letter-spacing:.06em}
+.text-link span{color:var(--red);font-size:1rem;margin-left:8px}
+.work-section{padding:clamp(70px,10vw,140px) clamp(16px,7vw,100px);border-bottom:var(--line);text-align:center;background:var(--ink);color:var(--paper)}
+.section-heading{max-width:850px;margin:0 auto 45px}
+.section-heading .eyebrow{margin-bottom:20px}
+.section-heading h2{font-size:clamp(4rem,11vw,10rem)}
+.section-heading h2 span{color:var(--red)}
+.section-intro{max-width:36ch;margin:22px auto 0;font-size:1rem}
+.work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.5vw,32px);max-width:1100px;margin:0 auto;text-align:left}
+.project-card{display:block;padding:0;border:var(--line);background:transparent;text-align:left;overflow:hidden}
+.project-card[hidden]{display:none}
+.project-image{display:block;width:100%;aspect-ratio:1.2;object-fit:cover;background:#e7e0d2;transition:transform .35s ease}
+.project-card:hover .project-image{transform:scale(1.025)}
+.project-image-wrap{display:block;overflow:hidden}
+.project-meta{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 16px;border-top:var(--line)}
+.project-meta strong{font-size:1.05rem}
+.project-meta span{font:700 .68rem "Courier New",monospace;text-align:right}
+.empty-state{max-width:560px;margin:0 auto;padding:34px 14px;border:var(--line);font:700 .82rem/1.7 "Courier New",monospace;letter-spacing:.045em;color:var(--paper)}
+.empty-state span{color:var(--red);padding:0 7px}
+.about-section{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(75px,10vw,140px) 20px;border-bottom:var(--line);background:var(--acid)}
+.about-section>.eyebrow{margin-bottom:26px}
+.about-section h2{font-size:clamp(5rem,13vw,11rem)}
+.about-copy{max-width:690px;margin:36px auto 0;font-size:clamp(1rem,1.8vw,1.2rem)}
+.about-copy p+p{margin-top:17px}
+.about-lead{font-weight:700;font-size:1.18em}
+.about-signoff{margin-top:48px;font:900 clamp(1.2rem,3vw,2rem) var(--display);letter-spacing:.03em}
+.about-signoff span{color:var(--red)}
+.how-section{padding:clamp(75px,10vw,140px) 20px;text-align:center;border-bottom:var(--line);background:var(--ink);color:var(--paper)}
+.how-section>.eyebrow{margin-bottom:26px;color:var(--acid)}
+.how-section h2{font-size:clamp(5rem,13vw,11rem)}
+.how-section h2 em{font-style:normal;color:var(--red)}
+.how-copy{max-width:690px;margin:38px auto 0;font-size:clamp(1rem,1.8vw,1.2rem)}
+.how-copy p+p{margin-top:20px}
+.how-copy p:first-child{font-weight:700;font-size:1.12em}
+.contact-section{padding:clamp(75px,10vw,140px) 20px;text-align:center;border-bottom:var(--line)}
+.contact-section>.eyebrow{margin-bottom:26px}
+.contact-section h2{font-size:clamp(3.5rem,10.5vw,9rem)}
+.contact-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 30px;margin-top:42px}
+.contact-links a{font:700 .78rem "Courier New",monospace;letter-spacing:.04em;border-bottom:var(--line);padding-bottom:7px}
+.contact-links span{color:var(--red);margin-left:8px}
+.site-footer{border:0;min-height:78px}
+.case-study{width:min(850px,94vw);max-height:90dvh;padding:0;border:var(--line);background:var(--paper);color:var(--ink);box-shadow:10px 10px 0 var(--red)}
+.case-study::backdrop{background:#1e1e23bf}
+.case-top{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;background:var(--paper);border-bottom:var(--line);z-index:2}
+.case-top button{border:0;background:none;font:700 .75rem "Courier New",monospace}
+.case-body{padding:clamp(20px,5vw,48px)}
+.case-body h2{font:900 clamp(3.8rem,10vw,8rem)/.8 var(--display);letter-spacing:var(--heading-tracking);margin-bottom:22px}
+.case-body h3{margin:28px 0 8px;font:700 .75rem "Courier New",monospace;letter-spacing:.06em;text-transform:uppercase}
+.case-body p{max-width:65ch}
+.case-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:25px}
+.case-gallery figure{margin:0}
+.case-gallery img{display:block;width:100%;height:auto;background:#e7e0d2}
+.case-gallery figcaption{font-size:.78rem;margin-top:6px}
+
+/* Scroll reveals: animate sections and project cards, never individual heading hover states. */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.12s}
+.reveal-delay-2{transition-delay:.22s}
+.reveal-delay-3{transition-delay:.32s}
+
+/* Loading screen */
+.site-loader{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--paper);transition:opacity .45s ease,visibility .45s ease}
+.site-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader-label{font:700 .73rem/1.4 "Courier New",monospace;letter-spacing:.09em}
+.loader-count{font:900 clamp(4rem,12vw,8rem)/.8 var(--display);letter-spacing:var(--heading-tracking)}
+.loader-count span:last-child{color:var(--red)}
+.loader-track{width:min(190px,45vw);height:3px;background:#211f1b30;overflow:hidden}
+.loader-track span{display:block;width:0;height:100%;background:var(--red);transition:width .08s linear}
+
+@media(max-width:700px){
+ .site-header{flex-wrap:wrap;min-height:62px;padding:10px 14px}
+ .header-note{display:none}
+ .site-header nav{gap:15px;font-size:.8rem}
+ .wordmark{font-size:1.18rem}
+ .hero{min-height:610px;padding:75px 14px 105px}
+ .hero h1{font-size:clamp(5.2rem,21vw,9rem)}
+ .hero .eyebrow{font-size:.64rem}
+ .work-grid{grid-template-columns:1fr;max-width:520px}
+ .project-image{aspect-ratio:1.15}
+ .site-footer{flex-wrap:wrap;padding:18px 14px;font-size:.7rem}
+ .site-footer p{order:3;width:100%;text-align:center}
+ .contact-section h2{font-size:clamp(3.2rem,12vw,6rem)}
+ .case-gallery{grid-template-columns:1fr}
+ .reveal{transform:translateY(18px)}
+}
+@media(max-width:380px){.site-header nav{gap:9px;font-size:.74rem}.wordmark{font-size:1.05rem}.hero h1{font-size:3.8rem}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .reveal,.project-image,.site-loader,.loader-track span{transition:none}
+ .reveal{opacity:1;transform:none}
+}
+
+
+/* One controlled dotted texture per section (no stacked backgrounds). */
+:root{--dot-size:17px;--paper-dot:rgba(121,118,105,.34);--dark-dot:rgba(164,148,116,.42);--acid-dot:rgba(33,31,27,.24)}
+body{background-color:var(--paper);background-image:radial-gradient(var(--paper-dot) .8px,transparent .85px);background-size:var(--dot-size) var(--dot-size)}
+.hero,.contact-section{background-color:var(--paper);background-image:radial-gradient(var(--paper-dot) .8px,transparent .85px);background-size:var(--dot-size) var(--dot-size)}
+.work-section,.how-section{background-color:var(--ink);background-image:radial-gradient(var(--dark-dot) .8px,transparent .9px);background-size:var(--dot-size) var(--dot-size)}
+.about-section{background-color:var(--acid);background-image:radial-gradient(var(--acid-dot) .8px,transparent .9px);background-size:var(--dot-size) var(--dot-size)}
+.site-footer{background-color:var(--paper);background-image:radial-gradient(var(--paper-dot) .8px,transparent .85px);background-size:var(--dot-size) var(--dot-size);color:var(--ink);border-top:var(--line)}
+
+/* Footer: brand left, role right */
+.site-footer{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.footer-brand,.footer-title{font:700 .72rem "Courier New",monospace;letter-spacing:.07em}
+.site-footer p{font:700 .7rem "Courier New",monospace;letter-spacing:.07em}
+
+/* Divider between the first and second How I Work paragraphs */
+.how-divider{width:min(100%,170px);height:1px;margin:clamp(22px,3vw,34px) auto;background:var(--paper);opacity:.65}
+
+/* Red-orange accent for WORK */
+#work-title .work-accent{color:var(--red)}
+
+/* Footer legibility and layout */
+.site-footer{position:relative;z-index:1;min-height:88px;padding-top:20px;padding-bottom:20px}
+.footer-brand,.footer-title,.site-footer p{color:var(--ink);opacity:1;visibility:visible}
+.footer-brand{font-weight:700}
+.footer-title{text-align:right}
+@media(max-width:700px){
+  .site-footer{min-height:96px;row-gap:12px}
+  .footer-brand,.footer-title{font-size:.66rem}
+  .site-footer p{order:initial;width:auto;text-align:center}
+}
+
+/* Consistent hover feedback for every hyperlink. */
+a{transition:color .2s ease,opacity .2s ease,transform .2s ease,border-color .2s ease}
+.site-header nav a,.wordmark,.text-link,.contact-links a,.footer-brand{display:inline-block}
+.site-header nav a{position:relative}
+.site-header nav a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .22s ease}
+.site-header nav a:hover::after,.site-header nav a:focus-visible::after{transform:scaleX(1)}
+.site-header a:hover,.text-link:hover,.contact-links a:hover,.site-footer a:hover{color:var(--red)}
+.wordmark:hover,.footer-brand:hover,.text-link:hover,.contact-links a:hover{transform:translateY(-2px)}
+.project-card{transition:transform .22s ease,border-color .22s ease}
+.project-card:hover,.project-card:focus-visible{transform:translateY(-3px);border-color:var(--red)}
+.project-card:hover .project-meta strong,.project-card:focus-visible .project-meta strong{color:var(--red)}
+@media(prefers-reduced-motion:reduce){
+ a,.site-header nav a::after,.project-card{transition:none}
+}
+
+
+/* Editorial two-column rhythm: section heading and content alternate sides. */
+.split-section{padding:clamp(76px,10vw,150px) clamp(18px,6vw,92px);text-align:left}
+.split-layout{width:min(1380px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(230px,.78fr) minmax(0,1.35fr);gap:clamp(36px,7vw,110px);align-items:start}
+.split-right .split-layout{grid-template-columns:minmax(0,1.35fr) minmax(230px,.78fr)}
+.split-right .split-heading{grid-column:2;grid-row:1;text-align:right}
+.split-right .split-content{grid-column:1;grid-row:1}
+.split-heading{position:sticky;top:110px;text-align:left}
+.split-heading .eyebrow{margin-bottom:24px}
+.split-heading h2{font-size:clamp(4.1rem,8.7vw,8.5rem);line-height:.82;overflow-wrap:anywhere}
+.split-heading .section-intro{max-width:30ch;margin:24px 0 0}
+.split-content{min-width:0}
+.work-section .split-heading h2{font-size:clamp(4.5rem,9vw,9rem)}
+.work-grid{display:flex;flex-direction:column;gap:clamp(38px,6vw,82px);max-width:none;margin:0;text-align:left}
+.project-card{display:block;width:100%;padding:0;border:0;border-bottom:1px solid rgba(244,239,227,.28);background:transparent;overflow:visible}
+.project-image-wrap{display:block;overflow:hidden;background:#161513}
+.project-image{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;transition:transform .55s cubic-bezier(.2,.7,.2,1);background:#161513}
+.project-card:hover .project-image{transform:scale(1.012)}
+.project-meta{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:14px;padding:15px 2px 16px;border-top:0}
+.project-number,.project-label{font:700 .68rem "Courier New",monospace;letter-spacing:.08em;color:var(--acid)}
+.project-meta h3{font:800 clamp(1.15rem,2vw,1.7rem)/1.1 var(--display);letter-spacing:.005em;text-transform:uppercase;color:var(--paper)}
+.project-label{text-align:right;color:rgba(244,239,227,.58)}
+.empty-state{margin:0;max-width:none}
+.about-section{background-color:var(--acid)}
+.about-copy{max-width:none;margin:0;font-size:clamp(1rem,1.6vw,1.2rem)}
+.about-copy p+p{margin-top:24px}
+.about-lead{font-weight:700;font-size:clamp(1.3rem,2.2vw,1.8rem);line-height:1.25;max-width:28ch}
+.about-signoff{margin-top:clamp(38px,6vw,76px);font-size:clamp(1.5rem,3vw,2.5rem);line-height:1}
+.how-section{background-color:var(--ink)}
+.how-section .split-heading .eyebrow{color:var(--acid)}
+.how-copy{max-width:none;margin:0;font-size:1rem}
+.how-lead{font:800 clamp(1.5rem,3vw,2.5rem)/1.12 var(--display);text-transform:uppercase;letter-spacing:-.015em;max-width:24ch}
+.how-intro{max-width:58ch;margin:18px 0 36px;line-height:1.65;color:rgba(244,239,227,.8)}
+.feeling-steps{border-top:1px solid rgba(244,239,227,.4)}
+.feeling-step{border-bottom:1px solid rgba(244,239,227,.4)}
+.feeling-step summary{display:grid;grid-template-columns:42px 1fr 22px;gap:12px;align-items:center;list-style:none;cursor:pointer;padding:20px 0}
+.feeling-step summary::-webkit-details-marker{display:none}
+.step-number{font:700 .72rem "Courier New",monospace;color:var(--acid)}
+.step-title{font:800 clamp(1.05rem,1.8vw,1.45rem)/1.1 var(--display);letter-spacing:.015em}
+.step-mark{font:400 1.4rem/1 "Space Grotesk",sans-serif;text-align:right;color:var(--acid);transition:transform .2s ease}
+.feeling-step[open] .step-mark{transform:rotate(45deg)}
+.step-detail{padding:0 28px 22px 54px}
+.step-detail p{max-width:60ch;line-height:1.65;color:rgba(244,239,227,.76)}
+.how-outro{margin-top:34px;padding-left:54px;max-width:56ch;font-weight:700;line-height:1.5}
+.contact-section{background-color:var(--paper)}
+.contact-note{max-width:28ch;font:800 clamp(1.5rem,3vw,2.4rem)/1.12 var(--display);text-transform:uppercase}
+.contact-links{justify-content:flex-start;align-items:flex-start;flex-direction:column;gap:22px;margin-top:38px}
+.contact-links a{font-size:.76rem}
+.contact-section .split-heading h2{font-size:clamp(3.6rem,7.3vw,7.3rem)}
+.split-right .split-heading .eyebrow{margin-left:auto}
+.site-footer{background-color:var(--paper)}
+.project-card:hover .project-meta h3{color:var(--acid)}
+.project-card:hover .project-number{color:var(--red)}
+.feeling-step summary:hover .step-title{color:var(--acid)}
+@media(max-width:760px){
+  .split-section{padding:70px 20px 82px}
+  .split-layout,.split-right .split-layout{grid-template-columns:1fr;gap:34px}
+  .split-heading,.split-right .split-heading{position:static;grid-column:1;grid-row:auto;text-align:left}
+  .split-content,.split-right .split-content{grid-column:1;grid-row:auto}
+  .split-heading h2,.work-section .split-heading h2{font-size:clamp(4.2rem,17vw,7rem)}
+  .split-right .split-heading .eyebrow{margin-left:0}
+  .split-right .split-heading h2{margin-left:0}
+  .project-meta{grid-template-columns:34px 1fr;gap:10px}
+  .project-label{grid-column:2;text-align:left}
+  .how-outro{padding-left:0}
+  .step-detail{padding-left:42px;padding-right:0}
+  .contact-section .split-heading h2{font-size:clamp(3.4rem,13vw,6rem)}
+}
+@media(prefers-reduced-motion:reduce){
+  .project-image,.step-mark{transition:none}
+}
+
+
+/* Final typography and interaction polish */
+.split-heading h2{
+  font:900 clamp(4.1rem,8.7vw,8.5rem)/.82 var(--display);
+  letter-spacing:-.025em;
+  text-transform:uppercase;
+}
+.work-section .split-heading h2{
+  font:900 clamp(4.1rem,8.7vw,8.5rem)/.82 var(--display);
+  letter-spacing:-.025em;
+}
+.split-content,
+.split-content p{
+  letter-spacing:-.018em;
+  line-height:1.52;
+}
+.about-copy{
+  font-size:clamp(1rem,1.55vw,1.16rem);
+  letter-spacing:-.02em;
+}
+.about-copy p+p{margin-top:18px}
+.about-lead{
+  font-size:clamp(1.25rem,2vw,1.65rem);
+  line-height:1.3;
+  letter-spacing:-.035em;
+}
+.about-copy strong{font-weight:800}
+.eyebrow{
+  letter-spacing:.055em;
+  line-height:1.35;
+}
+.section-intro,.how-intro,.step-detail p,.how-outro{
+  letter-spacing:-.02em;
+  line-height:1.52;
+}
+.step-title{
+  letter-spacing:0;
+  line-height:1.15;
+}
+.project-meta{
+  display:block;
+  padding:14px 2px 16px;
+}
+.project-meta h3{
+  letter-spacing:-.015em;
+  line-height:1.15;
+}
+.how-outro{
+  padding-left:0;
+  max-width:58ch;
+}
+.contact-section .split-heading h2{
+  font-size:clamp(4.3rem,8.5vw,8.8rem);
+  line-height:.84;
+  letter-spacing:-.035em;
+  overflow-wrap:normal;
+  word-break:normal;
+}
+.contact-note{
+  font-size:clamp(1.8rem,2.8vw,3rem);
+  line-height:1.12;
+  letter-spacing:-.035em;
+  max-width:25ch;
+}
+
+/* Native details panels reveal with a real vertical slide-down. */
+.step-panel{
+  display:grid;
+  grid-template-rows:0fr;
+  transition:grid-template-rows .42s cubic-bezier(.2,.7,.2,1);
+}
+.feeling-step[open] .step-panel{grid-template-rows:1fr}
+.step-panel-inner{min-height:0;overflow:hidden}
+.step-detail{padding-top:0;padding-bottom:22px}
+.step-detail p{max-width:60ch}
+.step-mark{transition:transform .28s ease}
+.feeling-step summary{transition:color .2s ease}
+@media(max-width:760px){
+  .split-heading h2,.work-section .split-heading h2{
+    font-size:clamp(4rem,16vw,6.8rem);
+  }
+  .contact-section .split-heading h2{
+    font-size:clamp(3.7rem,13.8vw,6.5rem);
+    line-height:.86;
+  }
+  .contact-note{font-size:clamp(1.65rem,6vw,2.3rem)}
+  .about-copy{font-size:1rem;line-height:1.5}
+}
+@media(prefers-reduced-motion:reduce){
+  .step-panel,.step-mark{transition:none}
+}
+
+
+/* Requested final refinements */
+.how-section .split-heading .eyebrow{
+  color:var(--paper);
+  text-align:left;
+}
+.how-lead{
+  white-space:nowrap;
+  max-width:none;
+  font-size:clamp(1.35rem,2.45vw,2.25rem);
+  line-height:1.05;
+  letter-spacing:-.025em;
+}
+.about-lead{
+  line-height:1.02;
+  letter-spacing:-.035em;
+}
+.contact-note{
+  line-height:.96;
+  letter-spacing:-.04em;
+}
+.contact-section .split-layout{
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+}
+.contact-section .split-heading h2{
+  font-size:clamp(3.6rem,6vw,6.2rem);
+  line-height:.88;
+  letter-spacing:-.045em;
+  overflow-wrap:normal;
+  word-break:normal;
+}
+.contact-section .split-heading h2 span{
+  white-space:nowrap;
+}
+.step-panel{
+  display:block;
+  height:0;
+  overflow:hidden;
+  transition:none;
+}
+.step-panel-inner{overflow:visible}
+.step-detail{padding:0 28px 22px 54px}
+@media(max-width:760px){
+  .how-lead{
+    white-space:nowrap;
+    font-size:clamp(1.05rem,4.2vw,1.55rem);
+    letter-spacing:-.04em;
+  }
+  .contact-section .split-layout{
+    grid-template-columns:1fr;
+  }
+  .contact-section .split-heading h2{
+    font-size:clamp(2.8rem,10vw,4.6rem);
+    line-height:.9;
+  }
+  .contact-note{
+    font-size:clamp(1.7rem,6vw,2.35rem);
+    line-height:.96;
+  }
+  .about-lead{line-height:1.02}
+  .step-detail{padding:0 0 22px 42px}
+}
+@media(prefers-reduced-motion:reduce){
+  .step-panel{transition:none}
+}
+
+
+/* Site-wide palette, header/footer and responsive consistency */
+:root{
+  --acid:var(--red);
+}
+.site-header,
+.site-footer{
+  background:#000;
+  color:#fff;
+  border:0;
+  border-bottom:1px solid rgba(255,255,255,.18);
+}
+.site-footer{
+  border-top:1px solid rgba(255,255,255,.18);
+  border-bottom:0;
+}
+.site-header a,
+.site-header nav a,
+.site-footer a,
+.site-footer p,
+.site-footer .footer-title,
+.site-header .header-note{
+  color:#fff;
+}
+.site-header nav a,
+.site-header .wordmark,
+.site-footer .footer-brand{
+  transition:color .2s ease,opacity .2s ease;
+}
+.site-header nav a:hover,
+.site-header .wordmark:hover,
+.site-footer .footer-brand:hover{
+  color:var(--red);
+}
+.site-footer{
+  min-height:76px;
+}
+.site-footer .footer-title{
+  font:700 .7rem "Courier New",monospace;
+  letter-spacing:.07em;
+}
+
+/* Poster artwork and its captions are display-only, never text selections. */
+.project-card,
+.project-card *,
+.project-image{
+  -webkit-user-select:none;
+  user-select:none;
+}
+.project-image{
+  -webkit-user-drag:none;
+  pointer-events:none;
+}
+
+/* Contact title follows the other section headings: light first line, orange emphasis. */
+.contact-section .split-heading h2{
+  display:block;
+  width:100%;
+  font-size:clamp(2.25rem,5.55vw,5.9rem);
+  line-height:.86;
+  letter-spacing:-.035em;
+  overflow:visible;
+  white-space:normal;
+}
+.contact-section .split-heading h2 span:first-child{
+  color:var(--ink);
+}
+.contact-section .split-heading h2 span:last-child{
+  color:var(--red);
+  white-space:nowrap;
+}
+.contact-note{
+  line-height:.88;
+  letter-spacing:-.04em;
+}
+
+/* Keep header, footer, split sections and the two-line contact title usable at every width. */
+@media(max-width:900px){
+  .site-header{
+    flex-wrap:wrap;
+    gap:12px 18px;
+    padding:14px 20px;
+  }
+  .site-header nav{
+    margin-left:auto;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+  }
+  .header-note{display:none}
+  .site-footer{
+    flex-wrap:wrap;
+    gap:12px 20px;
+    padding:18px 20px;
+  }
+}
+@media(max-width:600px){
+  .site-header{
+    align-items:center;
+    padding:13px 16px;
+  }
+  .wordmark{font-size:1.18rem}
+  .site-header nav{
+    width:100%;
+    margin:0;
+    justify-content:space-between;
+    gap:10px;
+    font-size:.78rem;
+  }
+  .site-footer{
+    display:grid;
+    grid-template-columns:1fr auto;
+    align-items:center;
+    padding:18px 16px;
+  }
+  .site-footer .footer-brand{grid-column:1}
+  .site-footer p{grid-column:2;grid-row:1}
+  .site-footer .footer-title{grid-column:1 / -1;grid-row:2}
+  .contact-section .split-heading h2{
+    font-size:clamp(2rem,8vw,3.35rem);
+    line-height:.9;
+    letter-spacing:-.04em;
+  }
+  .contact-section .split-heading h2 span:last-child{
+    white-space:nowrap;
+  }
+  .contact-note{
+    font-size:clamp(1.65rem,6.2vw,2.3rem);
+    line-height:.88;
+  }
+}
+@media(max-width:340px){
+  .site-header nav{font-size:.7rem}
+  .contact-section .split-heading h2{font-size:1.82rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .site-header a,.site-footer a{transition:none}
+}
+
+
+/* Final colour and motion refinements */
+:root{--beige:#f4efe3}
+
+/* About section: orange remains the section accent; its highlighted words become beige. */
+.about-section h2 em,
+.about-section .about-signoff span{
+  color:var(--beige);
+}
+
+/* Black header/footer use the site's beige rather than pure white. */
+.site-header,
+.site-footer{
+  color:var(--beige);
+}
+.site-header a,
+.site-header nav a,
+.site-header .header-note,
+.site-footer a,
+.site-footer p,
+.site-footer .footer-title{
+  color:var(--beige);
+}
+.site-header nav a:hover,
+.site-header .wordmark:hover,
+.site-footer .footer-brand:hover{
+  color:var(--red);
+}
+
+/* Smoothly fade the process-step titles into the orange accent on hover/focus. */
+.feeling-step summary .step-title{
+  transition:color .38s ease;
+}
+.feeling-step summary:hover .step-title,
+.feeling-step summary:focus-visible .step-title{
+  color:var(--red);
+}
+@media(prefers-reduced-motion:reduce){
+  .feeling-step summary .step-title{transition:none}
+}
+
+/* Compact the contact invitation into a tighter typographic block. */
+.contact-note{
+  line-height:.72;
+  letter-spacing:-.045em;
+}
+@media(max-width:600px){
+  .contact-note{line-height:.76}
+}
+
+
+/* My Work — concise statement of current creative focus */
+.work-specialization{
+  max-width:34ch;
+  margin:16px 0 0;
+  color:var(--red);
+  font:700 .72rem/1.45 "Courier New",monospace;
+  letter-spacing:.015em;
+}
+@media(max-width:760px){
+  .work-specialization{
+    max-width:42ch;
+    margin-top:12px;
+    font-size:.7rem;
+  }
+}
+
+
+/* Keep the About heading level with the opening paragraph; float the portrait in the title's open pocket. */
+.about-heading{position:relative;top:auto;align-self:start;overflow:visible;padding-top:0}
+.about-heading .eyebrow{position:absolute;right:0;top:-1.7em;margin:0}
+.about-heading h2{margin:0}
+.about-heading .about-portrait{position:absolute;left:-8%;top:53%;width:clamp(180px,19vw,255px);margin:0;padding:6px;background:var(--paper);box-shadow:0 12px 28px rgba(0,0,0,.22);transform:rotate(-6deg);z-index:2}
+.about-heading .about-portrait img{display:block;width:100%;height:auto;aspect-ratio:1.5/1;object-fit:cover;object-position:center;filter:grayscale(1);user-select:none;-webkit-user-drag:none}
+@media(max-width:760px){
+  .about-heading{position:relative;padding-top:0;padding-bottom:clamp(22px,7vw,48px)}
+  .about-heading .eyebrow{position:static;margin:0 0 18px}
+  .about-heading .about-portrait{left:auto;right:0;top:53%;width:clamp(135px,36vw,185px);padding:5px;transform:rotate(-5deg)}
+}
+
+
+/* Project cards: immersive artwork previews that open an editorial case study. */
+.project-card{border:0;border-bottom:1px solid rgba(244,239,227,.25);padding-bottom:18px}
+.project-open{display:block;width:100%;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.project-image-wrap{position:relative;display:block;overflow:hidden;background:#11100f}
+.project-image{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .45s ease}
+.project-open:hover .project-image,.project-open:focus-visible .project-image{transform:scale(1.018);filter:brightness(.82)}
+.project-meta{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 2px 0;border:0}
+.project-title{display:inline-block;font:800 1.25rem/1.1 var(--display);letter-spacing:.01em;text-transform:uppercase;color:var(--paper);transition:color .25s ease;}
+.project-open:hover .project-title,.project-open:focus-visible .project-title{color:var(--red);}
+
+.project-action{flex:none;font:700 .66rem/1.3 "Courier New",monospace;letter-spacing:.04em;color:rgba(244,239,227,.58);transition:color .25s ease,transform .25s ease}
+
+.project-open:hover .project-action,.project-open:focus-visible .project-action{color:var(--red);transform:translateX(3px)}
+.project-open:focus-visible{outline:1px solid var(--red);outline-offset:8px}
+
+/* Case study dialog: artwork first, then clearly marked content placeholders. */
+.project-dialog{width:min(1080px,94vw);max-width:none;max-height:92dvh;padding:0;border:1px solid rgba(33,31,27,.22);background:var(--paper);color:var(--ink);box-shadow:12px 12px 0 var(--red);overflow:auto}
+.project-dialog::backdrop{background:rgba(0,0,0,0);backdrop-filter:blur(0);transition:background .42s ease,backdrop-filter .42s ease}
+.project-dialog[open]{animation:caseStudyEnter .62s cubic-bezier(.2,.7,.2,1) both}
+.project-dialog[open]::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(5px)}
+.project-dialog.is-closing{animation:caseStudyExit .32s cubic-bezier(.4,0,.8,.3) both}
+.project-dialog.is-closing::backdrop{background:rgba(0,0,0,0);backdrop-filter:blur(0)}
+@keyframes caseStudyEnter{from{opacity:0;transform:translateY(28px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes caseStudyExit{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(16px) scale(.99)}}
+.project-dialog-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(18px,4vw,42px);background:var(--paper);border-bottom:1px solid rgba(33,31,27,.2)}
+.project-dialog-top .eyebrow{margin:0;font-size:.68rem}
+.project-dialog-close{border:0;background:transparent;color:var(--ink);cursor:pointer;font:700 .7rem "Courier New",monospace;letter-spacing:.06em}
+.project-dialog-close span{font-size:1.2rem;margin-left:8px}
+.project-dialog-content{padding:clamp(18px,4vw,44px)}
+.case-study-hero{display:flex;justify-content:center;align-items:center;background:#11100f;max-height:72vh;overflow:hidden}
+.case-study-hero img{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;object-fit:contain}
+.case-study-heading{margin-top:clamp(28px,5vw,56px)}
+.case-study-number{font:700 .68rem "Courier New",monospace;letter-spacing:.08em;color:var(--red);margin-bottom:12px}
+.case-study-heading h2{margin:0;font:900 clamp(3.2rem,9vw,7.8rem)/.86 var(--display);letter-spacing:var(--heading-tracking);text-transform:uppercase;overflow-wrap:anywhere}
+.case-study-placeholder-intro{margin-top:22px;max-width:56ch;font:500 1rem/1.55 "Space Grotesk",Arial,sans-serif;color:var(--ink)}
+.case-study-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;margin-top:clamp(30px,5vw,56px);border-top:1px solid rgba(33,31,27,.3)}
+.case-study-detail{padding:22px 0 24px;border-bottom:1px solid rgba(33,31,27,.3)}
+.case-study-detail h3{margin:0 0 10px;font:700 .72rem/1.4 "Courier New",monospace;letter-spacing:.07em;color:var(--red)}
+.case-study-detail p{margin:0;max-width:42ch;font:500 .95rem/1.55 "Space Grotesk",Arial,sans-serif;color:rgba(33,31,27,.76)}
+body.dialog-open{overflow:hidden}
+@media(max-width:760px){.project-meta{align-items:flex-start;flex-direction:column;gap:8px}.project-action{font-size:.62rem}.project-dialog{width:calc(100vw - 20px);max-height:94dvh;box-shadow:6px 6px 0 var(--red)}.project-dialog-top{padding:13px 16px}.case-study-details{grid-template-columns:1fr}.case-study-hero,.case-study-hero img{max-height:58vh}}
+@media(prefers-reduced-motion:reduce){.project-image,.project-title,.project-action,.project-dialog,.project-dialog::backdrop{transition:none!important;animation:none!important}}
+
+
+/* The specialization line is a separate paragraph, but shares the My Work intro typography. */
+.work-specialization{
+  font:inherit;
+  font-family:var(--body, "Space Grotesk"),"Space Grotesk",Arial,sans-serif;
+  font-size:1rem;
+  font-weight:500;
+  line-height:1.55;
+  letter-spacing:0;
+  text-transform:none;
+  color:inherit;
+  margin-top:12px;
+}
+
+.case-study-hero{display:none!important}
+
+
+/* Latest refinement pass */
+.case-study-detail p{
+  max-width:none;
+  width:100%;
+}
+.project-title{
+  font:500 1rem/1.45 "Space Grotesk",Arial,sans-serif;
+  letter-spacing:0;
+  text-transform:uppercase;
+}
+.about-lead{
+  max-width:none;
+}
+.about-lead .about-big{
+  white-space:nowrap;
+}
+.about-signoff{
+  font-size:clamp(1.9rem,3.8vw,3.1rem);
+}
+
+
+/* Final layout corrections */
+.case-study-details{
+  grid-template-columns:minmax(0,1fr);
+  width:100%;
+}
+.case-study-detail{
+  width:100%;
+}
+.case-study-detail p{
+  max-width:none;
+  width:100%;
+}
+.contact-section .contact-links{
+  width:100%;
+  justify-content:center;
+  align-items:center;
+  margin:clamp(28px,4vw,48px) auto 0;
+  text-align:center;
+}
+
+
+/* Contact links: centered on one horizontal row; invitation matches How I Work leading. */
+.contact-section .contact-links{
+  display:flex;
+  flex-direction:row;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:clamp(24px,5vw,64px);
+  line-height:1.52;
+}
+.contact-section .contact-note{
+  line-height:1.52;
+}
